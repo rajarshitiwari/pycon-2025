@@ -3,134 +3,388 @@
 theme: seriph
 # random image from a curated Unsplash collection by Anthony
 # like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cover.sli.dev
+background: ./media/main-bg.png
 # some information about your slides (markdown enabled)
-title: Welcome to Slidev
+title: The QSE story
 info: |
-  ## Slidev Starter Template
-  Presentation slides for developers.
+  ## Analog quantum simulation made simple: The QSE story
 
-  Learn more at [Sli.dev](https://sli.dev)
 # apply UnoCSS classes to the current slide
 class: text-center
 # https://sli.dev/features/drawing
 drawings:
   persist: false
 # slide transition: https://sli.dev/guide/animations.html#slide-transitions
-transition: slide-left
+transition: slide-up
 # enable MDC Syntax: https://sli.dev/features/mdc
 mdc: true
 # duration of the presentation
 duration: 35min
 ---
 
-# Welcome to Slidev
+# Analog quantum simulation made simple: The QSE story
 
-Presentation slides for developers
+Rajarshi Tiwari
 
-<div @click="$slidev.nav.next" class="mt-12 py-1" hover:bg="white op-10">
-  Press Space for next page <carbon:arrow-right />
-</div>
+<br>
 
-<div class="abs-br m-6 text-xl">
-  <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
-    <carbon:edit />
-  </button>
-  <a href="https://github.com/slidevjs/slidev" target="_blank" class="slidev-icon-btn">
+Irish Centre for High-End Computing (ICHEC)
+
+Trinity Technology & Enterprise Campus, Dublin 2, Ireland
+
+<div class="abs-br m-3 text-xl">
+  <!--a href="https://www.ichec.ie" target="_blank" class="slidev-icon-btn">
+  ![](./media/ichec-logo.png)
+  </a-->
+  <a href="https://github.com/rajarshitiwari/pycon-2025" target="_blank" class="slidev-icon-btn">
     <carbon:logo-github />
   </a>
 </div>
-
-<!--
-The last comment block of each slide will be treated as slide notes. It will be visible and editable in Presenter Mode along with the slide. [Read more in the docs](https://sli.dev/guide/syntax.html#notes)
--->
 
 ---
 transition: fade-out
 ---
 
-# What is Slidev?
+# Table of Contents
 
-Slidev is a slides maker and presenter designed for developers, consist of the following features
+<Toc minDepth="1" maxDepth="2" columns=3 />
 
-- 📝 **Text-based** - focus on the content with Markdown, and then style them later
-- 🎨 **Themable** - themes can be shared and re-used as npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embed Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export to PDF, PPTX, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - virtually anything that's possible on a webpage is possible in Slidev
-<br>
-<br>
+---
+transition: fade-out
+---
 
-Read more about [Why Slidev?](https://sli.dev/guide/why)
+# Outline
+
+::banner
+::list{marker="⚡"}
+<v-clicks depth=2>
+
+- ICHEC: Who we are
+- HPCQS: What is it?
+- What is Quantum Computing?
+- Simulate 1D, 2D & 3D lattice structures
+  - Parameterisable geometries and interactions for models
+  - Support for known lattices such as Linear in 1D , Square, Triangular, Kagome in 2D
+  - Typical models relevant to UC2: Ising model, Su–Schrieffer–Heeger (ssh) model, Hubbard model in 2D
+  - Ability to "add" methods for computing: evolve Hamiltonian, compute observables, correlation functions, Quench-Dynamics
+- Partners involved in T4.2.3
+  - UIBK, ParityQC (Integrate LHZ lattice model to the library)
+
+</v-clicks>
+::
 
 <!--
 You can have `style` tag in markdown to override the style for the current page.
 Learn more: https://sli.dev/features/slide-scope-style
 -->
 
-<style>
-h1 {
-  background-color: #2B90B6;
-  background-image: linear-gradient(45deg, #4EC5D4 10%, #146b8c 20%);
-  background-size: 100%;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-text-fill-color: transparent;
-}
-</style>
-
 <!--
 Here is another comment.
 -->
 
 ---
-transition: slide-up
-level: 2
----
-
-# Navigation
-
-Hover on the bottom-left corner to see the navigation's controls panel, [learn more](https://sli.dev/guide/ui#navigation-bar)
-
-## Keyboard Shortcuts
-
-|                                                     |                             |
-| --------------------------------------------------- | --------------------------- |
-| <kbd>right</kbd> / <kbd>space</kbd>                 | next animation or slide     |
-| <kbd>left</kbd>  / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd>                                       | previous slide              |
-| <kbd>down</kbd>                                     | next slide                  |
-
-<!-- https://sli.dev/guide/animations.html#click-animation -->
-<img
-  v-click
-  class="absolute -bottom-9 -left-7 w-80 opacity-50"
-  src="https://sli.dev/assets/arrow-bottom-left.svg"
-  alt=""
-/>
-<p v-after class="absolute bottom-23 left-45 opacity-30 transform -rotate-10">Here!</p>
-
----
 layout: two-cols
-layoutClass: gap-16
 ---
 
-# Table of contents
+# ICHEC: Who we are
 
-You can use the `Toc` component to generate a table of contents for your slides:
+::list{marker="⚡" style="text-sm"}
+<v-clicks depth=2>
 
-```html
-<Toc minDepth="1" maxDepth="1" />
-```
+- ICHEC: Irish Centre for High-End Computing, is Ireland’s National HPC Centre
+  - Established in 2005 to provide HPC e-infrastructure.
+- Providing computing power and technical resource for HPC development for research.
+  - Code development for scaling
+  - Performance engineering
+- Supports academic, industry & public sector science through advanced computing.
+  - Expertise in several areas of science in computing
+- Explores emerging technologies in computing
+  - Artificial intelligence workflows
+  - Quantum computing
 
-The title will be inferred from your slide content, or you can override it with `title` and `level` in your frontmatter.
+</v-clicks>
+::
+
 
 ::right::
 
-<Toc text-sm minDepth="1" maxDepth="2" />
+```mermaid
+mindmap
+  root(("ICHEC"))
+    (("Computing
+    Power"))
+    (("Technical
+    Support"))
+    (("Academic,
+    industry &
+    public sector"))
+    (("Explore
+    emerging
+    technologies"))
+    (("Performance
+    engineering"))
+```
+
+---
+transition: slide-up
+---
+
+# HPCQS: What is it?
+
+<Grid cols="2-3" >
+
+<div flex class="justify-pro" text-sm>
+
+<List marker="⚡" color="blue" animated="false">
+<v-clicks>
+
+- **HPCQS**: is a pilot project funded by EuroHPC started in 2022
+- **Goal**: To integrate quantum simulators directly into existing Tier-0 supercomputers in Europe
+- **Result**: To create a federated, hybrid HPC-QS infrastructure to combine powers of classical and quantum computing.
+- **Access**: To provide non-commercial cloud based access to European public and private users.
+
+</v-clicks>
+<br>
+<br>
+
+<v-click>
+
+![](./media/hpcqs-key.png)
+
+</v-click>
+
+</List>
+</div>
+
+<Grid cols="2">
+
+<div style="margin-bottom: auto;">
+
+<v-click>
+
+![](./media/hpcqs-wps.png)
+
+</v-click>
+</div>
+
+<v-click>
+
+![](./media/press-rel.png)
+
+</v-click>
+
+<v-click>
+
+<Arrow x1="490" y1="150" x2="490" y2="310" width=1 color="blue"/> <!--WP3-->
+<Arrow x1="500" y1="210" x2="500" y2="310" width=1 color="blue"/> <!--WP5-->
+
+<Arrow x1="600" y1="150" x2="600" y2="310" width=1 color="blue"/> <!--WP4-->
+<Arrow x1="640" y1="255" x2="640" y2="310" width=1 color="blue"/> <!--WP6-->
+
+</v-click>
+
+<v-click>
+
+::box{color="blue"}
+The QSE package emerged from parts of the work done under HPCQS
+::
+
+</v-click>
+
+www.hpcqs.eu
+
+</Grid>
+</Grid>
+
+
+
+---
+transition: slide-up
+---
+
+# Quantum Computing
+
+<Grid cols="3-2">
+
+<Banner>
+<List marker="⚡" class="justify-pro">
+
+<v-click>
+
+- It's a fundamentally different, new class of computing that leverages the laws of quantum mechanics.
+
+</v-click>
+<v-click>
+
+- In computing, we have some information, and perform operation on it, that yields result.
+
+</v-click>
+<v-click>
+
+- In classical computing, the fundamental unit is a bit
+
+</v-click>
+<v-click>
+
+- In quantum computing, this fundamental unit is a qubit, which is a state that can exist in two states, as well as various possible superpositions of the two states.
+
+</v-click>
+
+<div v-click>
+
+$$
+|\Psi\rangle = \alpha|0\rangle + \beta|1\rangle
+$$
+
+</div>
+<v-click>
+
+- In classical computing, bits are acted on by a variety of logic gates: AND, OR, XOR
+</v-click>
+<v-click>
+
+- In quantum computing one has quantum gates to manipulate qubits to do computing.
+
+</v-click>
+</List>
+</Banner>
+
+<span>
+
+<v-click>
+
+::box{class="text-center" width="auto" align="center"}
+https://ichec.github.io/qpcc
+::
+
+</v-click>
+
+<FancyTable width="full" v-click>
+
+|    |Bit |Qubit |
+|--- |--- |----- |
+|Info Unit|Binary  |Complex|
+| Values           | 0 or 1 | $\begin{pmatrix}\alpha \\ \beta \end{pmatrix}$ |
+|Control behaviour | Deterministic | Probabilistic |
+
+</FancyTable>
+
+<br>
+<br>
+
+<Grid cols="2" v-click>
+<Banner class="justify-pro">
+There are several hardware technologies that implement qubits and gates to perform computing
+
+</Banner>
+
+![](./media/bloch-sphere.png)
+
+</Grid>
+
+</span>
+</Grid>
+
+---
+transition: slide-up
+---
+
+# Neutral-atom based quantum simulation
+
+<Grid cols="3-2" text-sm>
+<span>
+<List marker="⚡" class="justify-pro">
+
+- It is a form of analog computing, where an array of highly controlled neutral atoms are held in place by lasers
+- Atoms represent qubit, which interact with each other.
+- The collective system in presence of external laser field is described by a Hamiltonian, which is evolved in time.
+- It allows us to explore complex energy landscape, and quickly find minima of the Hamiltonian
+- One can simulate several lattice models of quantum many-body theory that are otherwise hard to solve.
+- Interacting spins, electrons etc.*
+- Optimization problems that can be mapped to Hamiltonian can be rapidly solved due to large number of qubits available (100+ qubits).
+
+</List>
+
+<Box type=success width=auto align=center>
+
+$$
+H = \sum_i \Omega (t)\sigma_i^x - \delta (t)\sigma_i^z + \sum_{ij} \frac{C_6}{r_{ij}^6} n_i n_j
+$$
+</Box>
+<Box type=warning width=auto align=center>
+<b>MyQLM & Pulser</b> are two software SDKs to setup simulation problems
+</Box>
+</span>
+
+<span>
+
+![](./media/neutral-atom.png)
+
+</span>
+</Grid>
+
+---
+transition: slide-up
+---
+
+# Neutral-atom based quantum simulation
+
+<Grid cols="3-2">
+<span>
+<List marker="⚡" class="justify-pro">
+
+- Primary use cases defined were Ising model, and similar on 1D, 2D & 3D lattice systems
+
+- To formulate the problem
+  - One needs to generate appropriate lattice geometry. This defines the interacting part, and the system.
+  - One needs to define the external time dependent field that acts on the atoms. This defines the driving part, and the external field.
+
+- We needed a library that can flexibly generate arbitrary lattice and could easily leverage quantum SDKs to perform simulation.
+- As majority of quantum SDKs are written in **python**, it was a natural choice.
+
+</List>
+
+
+<Box type=success width=auto align=center>
+
+CC: Classical Computation
+
+QC: Quantum Computation/Simulation
+
+</Box>
+
+</span>
+
+<div>
+
+<Image src="./media/image20.png" width="90" over="cc" >
+Molecule
+</Image>
+
+<TextBox width="155px" opacity="20" color="green">
+
+**Physical ingredients (CC):**
+
+Define model, geometry, and model parameters
+</TextBox>
+
+<br>
+
+<TextBox width="35px" color="blue">
+
+$|\Psi_0\rangle$
+
+</TextBox>
+
+<TextBox width="120px" color="blue">
+
+Evolve the state $|\Psi_0\rangle$ with $H(t)$
+
+</TextBox>
+
+</div>
+
+</Grid>
 
 ---
 layout: image-right
@@ -139,42 +393,34 @@ image: https://cover.sli.dev
 
 # Code
 
-Use code snippets and get the highlighting directly, and even types hover!
-
-```ts [filename-example.ts] {all|4|6|6-7|9|all} twoslash
-// TwoSlash enables TypeScript hover information
-// and errors in markdown code blocks
-// More at https://shiki.style/packages/twoslash
-import { computed, ref } from 'vue'
-
-const count = ref(0)
-const doubled = computed(() => count.value * 2)
-
-doubled.value = 2
+```python [example.py] {all|4|5-7|8-9|all} twoslash
+# A sample python code
+import numpy as np
+N = 1000
+rr = np.random.random([N, N])
+rr = 2 * rr - 1
+eig, evec = np.linalg.eigh(rr)
+print(eig.min(), eig.max())
 ```
 
-<arrow v-click="[4, 5]" x1="350" y1="310" x2="195" y2="342" color="#953" width="2" arrowSize="1" />
+<CodeWindow title="example.py">
+
+```python {all|4|5-7|8-9|all} twoslash
+# A sample python code
+import numpy as np
+N = 1000
+rr = np.random.random([N, N])
+rr = 2 * rr - 1
+eig, evec = np.linalg.eigh(rr)
+print(eig.min(), eig.max())
+```
+
+</CodeWindow>
+
+<!--arrow v-click="[4, 5]" x1="350" y1="310" x2="195" y2="342" color="#953" width="2" arrowSize="1" /-->
 
 <!-- This allow you to embed external code blocks -->
-<<< @/snippets/external.ts#snippet
-
-<!-- Footer -->
-
-[Learn more](https://sli.dev/features/line-highlighting)
-
-<!-- Inline style -->
-<style>
-.footnotes-sep {
-  @apply mt-5 opacity-10;
-}
-.footnotes {
-  @apply text-sm opacity-75;
-}
-.footnote-backref {
-  display: none;
-}
-</style>
-
+<!--<<< @/snippets/example.py#snippet -->
 <!--
 Notes can also sync with clicks
 
@@ -185,79 +431,6 @@ Notes can also sync with clicks
 [click:3] Last click (skip two clicks)
 -->
 
----
-level: 2
----
-
-# Shiki Magic Move
-
-Powered by [shiki-magic-move](https://shiki-magic-move.netlify.app/), Slidev supports animations across multiple code snippets.
-
-Add multiple code blocks and wrap them with <code>````md magic-move</code> (four backticks) to enable the magic move. For example:
-
-````md magic-move {lines: true}
-```ts {*|2|*}
-// step 1
-const author = reactive({
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-})
-```
-
-```ts {*|1-2|3-4|3-4,8}
-// step 2
-export default {
-  data() {
-    return {
-      author: {
-        name: 'John Doe',
-        books: [
-          'Vue 2 - Advanced Guide',
-          'Vue 3 - Basic Guide',
-          'Vue 4 - The Mystery'
-        ]
-      }
-    }
-  }
-}
-```
-
-```ts
-// step 3
-export default {
-  data: () => ({
-    author: {
-      name: 'John Doe',
-      books: [
-        'Vue 2 - Advanced Guide',
-        'Vue 3 - Basic Guide',
-        'Vue 4 - The Mystery'
-      ]
-    }
-  })
-}
-```
-
-Non-code blocks are ignored.
-
-```vue
-<!-- step 4 -->
-<script setup>
-const author = {
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-}
-</script>
-```
-````
 
 ---
 
@@ -630,8 +803,179 @@ layout: center
 class: text-center
 ---
 
-# Learn More
+# Thank you
 
-[Documentation](https://sli.dev) · [GitHub](https://github.com/slidevjs/slidev) · [Showcases](https://sli.dev/resources/showcases)
 
-<PoweredBySlidev mt-10 />
+---
+transition: slide-up
+layout: two-cols
+---
+
+# Fractal Visualization
+<P5Loader src="mandelbrot" width="200">
+</P5Loader>
+
+::right::
+# Simple
+
+<script setup>
+import { ref } from 'vue'
+const radius = ref(50)
+</script>
+
+# Interactive Geometry
+Move the slider to animate the SVG natively.
+
+<input type="range" v-model="radius" min="10" max="100" />
+
+<svg width="200" height="200" class="mx-auto">
+  <circle 
+    cx="100" cy="100" 
+    :r="radius" 
+    fill="none" 
+    stroke="currentColor" 
+    stroke-width="2" 
+  />
+</svg>
+
+---
+transition: fade-out
+---
+
+<div class="flex justify-center gap-10 py-20">
+  <div 
+    v-motion
+    :initial="{ y: 0, scale: 0.6 }"
+    :enter="{ 
+      y: 100, 
+      scale: 1.2,
+      transition: { 
+        repeat: Infinity, 
+        repeatType: 'mirror', 
+        duration: 2000,
+        type: 'spring',
+        stiffness: 100
+      } 
+    }"
+    class="w-32 h-12 bg-blue-500 rounded-xl shadow-lg flex items-center justify-center text-white"
+  >
+    Processor
+  </div>
+
+  <div 
+    v-motion
+    :initial="{ rotate: 0 }"
+    :enter="{ 
+      rotate: 360, 
+      transition: { 
+        repeat: Infinity, 
+        duration: 10000, 
+        ease: 'linear' 
+      } 
+    }"
+    class="w-32 h-12 border-2 border-solid border-green-500 rounded-1 flex items-center justify-center"
+  >
+    Network
+  </div>
+</div>
+
+<div v-motion :initial="{ x: -100, opacity: 0 }" :enter="{ x: 30, opacity: 1 }">
+  
+  ::box{type="info" width="auto"}
+  This box slides in from the left!
+  ::
+
+</div>
+
+---
+transition: fade-out
+---
+
+# Interactive Vector
+
+<Grid cols="1-2">
+
+<div flex>
+
+The drawing now scales perfectly with the container.
+
+</div>
+
+<script setup>
+import { ref, computed } from 'vue'
+
+const angle = ref(45)
+// Internal coordinate system (independent of display size)
+const radius = 90
+const vCenter = 100 
+
+const arrowTip = computed(() => {
+  // Convert degrees to radians and flip Y for SVG coordinate space
+  const rad = (angle.value * Math.PI) / 180
+  return {
+    x: vCenter + radius * Math.cos(rad),
+    y: vCenter - radius * Math.sin(rad) 
+  }
+})
+</script>
+
+<Box>
+<div class="flex flex-col items-center py-5">
+  <svg width="250" height="250" viewBox="0 0 200 200" class="overflow-visible">
+    <line x1="20" y1="100" x2="180" y2="100" stroke="currentColor" opacity="0.1" />
+    <line x1="100" y1="20" x2="100" y2="180" stroke="currentColor" opacity="0.1" />
+    <circle cx="100" cy="100" :r="radius" fill="yellow" stroke="currentColor" stroke-width="1" class="opacity-20" />
+    <line x1="100" y1="100" :x2="arrowTip.x" :y2="arrowTip.y" stroke="#3B82F6" stroke-width="1" stroke-linecap="round"/>
+    <circle :cx="arrowTip.x" :cy="arrowTip.y" r="3" fill="#3B82F6" />
+  </svg>
+
+  <div class="w-64 mt-4">
+    <input type="range" v-model="angle" min="0" max="360" class="w-full" />
+    <div class="text-center font-mono text-blue-500 mt-1"> θ = {{ angle }}° </div>
+  </div>
+
+</div>
+</Box>
+</Grid>
+
+
+---
+layout: center
+---
+
+<script setup>
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+
+const angle = ref(0)
+const isPlaying = ref(true)
+
+// Animation logic remains local to this slide
+let frame = null
+const animate = () => {
+  if (isPlaying.value) angle.value = (angle.value + 1) % 360
+  frame = requestAnimationFrame(animate)
+}
+onMounted(() => frame = animate())
+onUnmounted(() => cancelAnimationFrame(frame))
+
+const tip = computed(() => ({
+  x: 100 + 60 * Math.cos((angle.value * Math.PI) / 180),
+  y: 100 - 60 * Math.sin((angle.value * Math.PI) / 180)
+}))
+</script>
+
+# Interactive Unit Circle
+
+<div class="flex flex-col items-center">
+  <svg width="300" height="300" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width=8 opacity="0.2" />
+    <line x1="100" y1="100" :x2="tip.x" :y2="tip.y" stroke="#3B82F6" stroke-width="3" />
+    <circle :cx="tip.x" :cy="tip.y" r="4" fill="#3B82F6" />
+  </svg>
+
+  <input type="range" v-model.number="angle" min="0" max="360" class="w-64 mt-4" />
+</div>
+
+::gt
+THIS is text
+::
